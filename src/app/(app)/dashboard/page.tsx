@@ -59,7 +59,7 @@ export default function Dashboard() {
 
       {/* Mobile hero */}
       <div className="relative overflow-hidden rounded-3xl bg-brand-strong p-5 text-white md:hidden">
-        <div className="absolute -start-10 -top-12 size-40 rounded-full bg-white/10" />
+        <div className="absolute -inset-s-10 -top-12 size-40 rounded-full bg-white/10" />
         <p className="text-sm text-white/75">فروش امروز</p>
         <p className="num mt-1 text-3xl font-black">{money(today.sales)} <span className="text-base font-medium text-white/70">تومان</span></p>
         <p className="mt-1 text-[13px] text-white/80">{fa(today.count)} فاکتور · سود {money(today.gross)}{yesterday.sales ? ` · ${delta >= 0 ? "▲" : "▼"} ${fa(Math.abs(delta))}٪ نسبت به دیروز` : ""}</p>

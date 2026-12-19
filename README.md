@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# تراز — حسابداری کاسب‌ها (فرانت‌اند)
 
-## Getting Started
+نسخهٔ وب «تراز» با **Next.js 16 (App Router)**، **React 19**، **TypeScript** و **Tailwind CSS 4**. رابط کاربری به دری، انگلیسی و پشتو ارائه می‌شود؛ انگلیسی چپ‌به‌راست و دری/پشتو راست‌به‌چپ هستند. تقویم شمسی (با نام ماه‌های افغانستان) و واحد پول تومان / ریال / افغانی / دلار نیز پشتیبانی می‌شوند.
 
-First, run the development server:
+این بسته فعلاً یک دمو و فقط فرانت‌اند است. ورود با کد نمایشی انجام می‌شود و داده‌ها فقط در مرورگر همان دستگاه (Zustand + localStorage) می‌مانند؛ احراز هویت واقعی، همگام‌سازی و ارسال واقعی پیامک/پرداخت پیاده‌سازی نشده‌اند. برای اتصال بعدی به بک‌اند، اسکیمای پیشنهادی Supabase در `supabase/schema.sql` قرار دارد.
+
+## اجرا
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ورود نمایشی: هر شمارهٔ ۰۹… یا ۰۷… و هر کد ۴ رقمی.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+زبان پیش‌فرض دری است. زبان رابط و جهت نوشتار را از بخش **تنظیمات ← زبان برنامه** عوض کنید؛ انتخاب در همین مرورگر ذخیره می‌شود.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## صفحه‌ها
 
-## Learn More
+| مسیر | کار |
+|---|---|
+| `/login`، `/onboarding` | ورود با موبایل و کد، ساخت کسب‌وکار (ایران/افغانستان) |
+| `/dashboard` | فروش امروز، طلب و بدهی، نمودار، «نیاز به توجه»، آخرین فاکتورها |
+| `/parties`، `/parties/view?id=`، `/parties/edit` | طرف‌حساب‌ها، گردش حساب، ریز خرید، یادآوری پیامکی، سقف اعتبار |
+| `/invoices`، `/invoices/new?kind=sale\|purchase`، `/invoices/view?id=` | فاکتور فروش و خرید با جستجوی کالا، واحد کوچک/بزرگ، نقد/کارت/نسیه/چک، پیش‌نمایش A4 و حرارتی |
+| `/products`، `/products/view?id=`، `/products/edit` | کالا با همهٔ واحدها (عدد، متر، کیلو، لیتر، کارتن…)، کاردکس، اصلاح موجودی |
+| `/finance` | حساب‌ها، تراکنش‌ها، بستن صندوق |
+| `/cheques` | چک دریافتی/پرداختی، تقویم سررسید، واگذاری، وصول، برگشت، خرج کردن |
+| `/reports` | سود و زیان، روند فروش، پرسودترین کالاها، هزینه‌ها، سن مطالبات، خروجی CSV |
+| `/store` | سفارش‌های آنلاین (تأیید → صدور فاکتور خودکار)، کالاهای فروشگاه، لینک و QR |
+| `/s?shop=noor` | ویترین عمومی فروشگاه برای مشتری، سبد خرید و ثبت سفارش |
+| `/marketing` | کمپین پیامکی با مخاطب‌بندی، یادآوری گروهی بدهی، قالب پیامک خودکار، اعتبار |
+| `/services` | شارژ موبایل ایران و افغانستان با تشخیص اپراتور، پرداخت قبض، ثبت تراکنش از پیامک بانک |
+| `/settings` | کسب‌وکار و فاکتور، دفترها، کارمندان و نقش‌ها، پشتیبان‌گیری JSON، اشتراک |
 
-To learn more about Next.js, take a look at the following resources:
+میانبرها: `Ctrl K` جستجوی سراسری، `Ctrl Enter` ثبت فاکتور. چیدمان: نوار پایین در موبایل، Rail در تبلت، Sidebar در دسکتاپ.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ساختار
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/(auth)/…        ورود و راه‌اندازی
+  app/(app)/…         صفحه‌های داخل برنامه (AppShell)
+  app/s/              فروشگاه عمومی
+  components/ui/      دکمه، کارت، فرم، تاریخ‌شمسی، Combobox، Dialog، Toast، DataTable
+  components/shell/   Sidebar / Rail / BottomNav، جستجو (Ctrl K)، ثبت سریع، دیالوگ‌های پول
+  data/types.ts       مدل داده (هم‌نام با جدول‌های SQL)
+  data/store.ts       همهٔ «اکشن‌ها» — نقطهٔ اتصال به بک‌اند
+  data/selectors.ts   محاسبهٔ مانده، موجودی، سود و گزارش‌ها
+  lib/jalali.ts       تبدیل تاریخ شمسی
+supabase/schema.sql   جدول‌ها، ویوها و RLS بر اساس عضویت در دفتر
+```
 
-## Deploy on Vercel
+## اتصال به Supabase (مرحلهٔ بعد)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. یک پروژه در Supabase بسازید و `supabase/schema.sql` را در SQL Editor اجرا کنید.
+2. `.env.example` را به `.env.local` کپی و کلیدها را پر کنید؛ `npm i @supabase/supabase-js @supabase/ssr`.
+3. بدنهٔ هر اکشن در `src/data/store.ts` را با فراخوانی Supabase جایگزین کنید (امضای تابع همان بماند تا صفحه‌ها دست نخورند). ورود را با Phone OTP خود Supabase یا سرویس پیامک ایرانی پیاده کنید.
+4. ارسال پیامک، درگاه پرداخت و شارژ را در Route Handler سمت سرور (`app/api/...`) بگذارید؛ کلیدهای سرویس هرگز به مرورگر نرسند.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## استقرار روی Vercel
+
+برای انتشار دمو، مخزن را به Vercel وصل کنید و از تنظیمات پیش‌فرض Next.js استفاده کنید؛ برای نسخهٔ فعلی متغیر محیطی لازم نیست. مقادیر `.env.example` فقط نمونه و placeholder برای اتصال احتمالی آینده به سرویس‌ها هستند؛ آن‌ها را به‌عنوان secret واقعی تنظیم نکنید. این نسخه برای استفادهٔ واقعی چنددستگاهی یا ذخیرهٔ امن اطلاعات حسابداری آماده نیست تا بک‌اند و احراز هویت پیاده‌سازی شوند.
+
+نسخهٔ ایستا برای نمایش (بدون سرور): `DEMO_EXPORT=1 npm run build` → پوشهٔ `out/`.
